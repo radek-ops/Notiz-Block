@@ -1,0 +1,60 @@
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+
+H1 {
+
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 120px;
+    margin-bottom: 64px;
+    font-family: "Rubik_80s_Fade";
+    font-weight: 500;
+    margin-left: 60px;
+}
+
+
+h2 {
+
+    display: flex;
+    justify-content: center;
+    font-size: 42px;
+    color: red;
+    font-family: "Sirin_Stencil";
+    margin-top: 64px;
+    margin-bottom: 64px;
+}
+
+
+@media(max-width:1023px) {
+
+    H1 {
+
+        font-size: 52px;
+        margin-bottom: 30px;
+        margin-left: 90px;
+        margin-right: 30px;
+    }
+
+}
+
+
+@media(max-width: 570px) {
+
+    H1 {
+
+        font-size: 36px;
+        margin-bottom: 30px;
+        margin-left: 90px;
+        margin-right: 30px;
+    }
+
+
+    h2 {
+        font-size: 24px;
+    }
+}
