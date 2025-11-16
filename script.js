@@ -1,75 +1,25 @@
-let notes = [];
-let trashNotes = [];
-let inputAndButton = document.getElementById("input_and_button");
-inputAndButton.innerHTML = inputeNotes();
+let allNotes = { 'notes': [], 'trashNotes': [] };
+let input = document.getElementById("input");
+input.innerHTML = inputeNotes();
+let currentNotes = document.getElementById("content");
+let trashNotesRef = document.getElementById("trash_content");
 
 
 function init() {
-  renderNotes();
-  inputeNotes();
-  trashRenderNotes();
-    }
+  saveAndloadFromLocalStorage();
+  renderNotesAndTrash();
+}
 
 
-function renderNotes() {
- loadFromLocalStorage();
- loadFromTrashLocalStorage();
-       
-
-  let currentNotes = document.getElementById("content");
+function renderNotesAndTrash() {
   currentNotes.innerHTML = "";
- 
-
-  for (let index = 0; index < notes.length; index++) {
-    //let note = notes[index]; muss hier nicht stehen siehe getList das langt.
+  for (let index = 0; index < allNotes.notes.length; index++) {
     currentNotes.innerHTML += getList(index);
   }
-
-
-  function getList(index) {
-    return `<p class="note_item"> 
-    <span class="note_text">${"-" + notes[index]}</span>
-    <input class="checkbox_style" type="checkbox">
-    <button class="closeButton" onclick="transToTrash(${index}); removeNote(${index}) " type="button">
-    <img class="trash_img" src="./assets/img/icons/icons8-mülleimer-50.png" alt="Mülleimer">
-        </button></p>`;
-  } //deleteNotes(${index}) der Wert  wird an die funktion deleteNotes(indexNote) übergeben.
-
-if (saveTrashToLocalStorage() == true) {
-     transToTrash();
-
-}
-
-
-function removeNote(indextrash) {
- notes.splice(indextrash, 1);
- }
-
-}
-
-
-function trashRenderNotes() {
-  let trashNotesRef = document.getElementById("trash_content");
   trashNotesRef.innerHTML = "";
-  for (let index = 0; index < trashNotes.length; index++) {
-    //let note = notes[index]; muss hier nicht stehen siehe getList das langt.
+  for (let index = 0; index < allNotes.trashNotes.length; index++) {
     trashNotesRef.innerHTML += trashList(index);
   }
-
-
-  function trashList(index) {
-    return `<p class="note_item">
-     <span class="note_text">${"-" + trashNotes[index]}</span>
-      <button class="closeButton" onclick="deleteNotes(${index})" type="button">
-      <img title="entgültig löschen" src="./assets/img/icons/icons8-mülleimer-50.png" alt="Mülleimer">
-      </button></p>`;
-  } //deleteNotes(${index}) der Wert  wird an die funktion deleteNotes(indexNote) übergeben.
-}
-
-
-function inputeNotes() {
-  return `<input class="input_notes" id="note_input" type="text" required placeholder="Trage hier deine Notizen ein">
-            <button class="notiz_button" onclick="addNotesAndSave()" type="button">Notiz hinzufügen</button>`
 }
 
 
@@ -80,63 +30,49 @@ function addNotesAndSave() {
     alert("Bitte geben Sie eine Notiz ein!");
     return;
   }
-  notes.push(noteInput);
-  saveToLocalStorage();
-  renderNotes();
+  allNotes.notes.push(noteInput);
+  saveAndloadFromLocalStorage();
+  renderNotesAndTrash();
   noteInputRef.value = '';
 }
 
 
-function saveToLocalStorage() {
-  //  Key  = 'notes' und mit JSON.stringify wandle ich den Array  in einen String 
-  // sonst kann es im Localen  Browser-Speicher nicht gespeichert werden.
-  localStorage.setItem('notes', JSON.stringify(notes));
+function transToTrash(indexNote) {
+  let trash = allNotes.notes.splice(indexNote, 1);
+  allNotes.trashNotes.push(trash);
+  saveAndloadFromLocalStorage();
+  saveTrashToLocalStorage();
+  renderNotesAndTrash();
 }
 
 
-function loadFromLocalStorage() {
-   let storedNotes = localStorage.getItem('notes'); // Daten aus dem lokalen Speicher des Browsers  zu lesen, über den Key 'notes'
-     if (storedNotes) {
-     notes = JSON.parse(storedNotes); //JSON.parse = von string in array umwandeln ode speichern 
+function saveAndloadFromLocalStorage() {
+   localStorage.setItem('notes', JSON.stringify(allNotes.notes)); //save notes in local Strorage and change "notes" to string
+  let storedNotes = localStorage.getItem('notes'); // read Local Storage  Notes '
+  if (storedNotes) {
+    allNotes.notes = JSON.parse(storedNotes); //JSON.parse = change from string to array or save
   }
 }
 
 
 function saveTrashToLocalStorage() {
-  localStorage.setItem('trashNotes', JSON.stringify(trashNotes)); // setItems = (speichern) // JSON.stringify = in string umwandeln, son keine speichern möglich 
-
-}
-
-
-function loadFromTrashLocalStorage() {
-  let storedTrashNotes = localStorage.getItem('trashNotes');
-      console.log(storedTrashNotes);
-          if (storedTrashNotes) {
-    trashNotes = JSON.parse(storedTrashNotes);
-    console.log(trashNotes);
-    
+  localStorage.setItem('trashNotes', JSON.stringify(allNotes.trashNotes));   // setItems = (save) // JSON.stringify = change array to string 
+  let storedTrashNotes = localStorage.getItem('trashNotes'); // show trash  content 
+  if (storedTrashNotes) {
+    allNotes.trashNotes = JSON.parse(storedTrashNotes);
   }
-}
-
-
-function transToTrash(indexNote) {
-  let trash = notes.splice(indexNote, 1);
-  trashNotes.push(trash);
-  saveToLocalStorage();//  Notizen speichern (da sich das "notes" Array geändert hat)
-  saveTrashToLocalStorage();
-  renderNotes();
-  trashRenderNotes();
 }
 
 
 function deleteNotes(indextrash) {
-  trashNotes.splice(indextrash, 1);
-  trashRenderNotes();
-  deleteTrashItems();
-
+  allNotes.trashNotes.splice(indextrash, 1);
+  renderNotesAndTrash();
+  localStorage.removeItem('trashNotes');
 }
 
-function deleteTrashItems() {
-  localStorage.removeItem('trashNotes');
-  }
 
+function notizRestore(indexRestore) {
+ let restore =  allNotes.trashNotes.splice(indexRestore, 1);
+ allNotes.notes.push(restore);    
+  renderNotesAndTrash();
+}
