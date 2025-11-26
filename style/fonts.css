@@ -1,11 +1,13 @@
 *,
 *::before,
-*::after {
+*::after
+{
     box-sizing: inherit;
 }
 
 
-H1 {
+H1
+{
 
     display: flex;
     justify-content: center;
@@ -18,7 +20,8 @@ H1 {
 }
 
 
-h2 {
+h2
+{
 
     display: flex;
     justify-content: center;
@@ -27,12 +30,15 @@ h2 {
     font-family: "Sirin_Stencil";
     margin-top: 64px;
     margin-bottom: 64px;
+
 }
 
 
-@media(max-width:1023px) {
+@media(max-width:1023px)
+{
 
-    H1 {
+    H1
+    {
 
         font-size: 52px;
         margin-bottom: 30px;
@@ -43,9 +49,11 @@ h2 {
 }
 
 
-@media(max-width: 570px) {
+@media(max-width: 570px)
+{
 
-    H1 {
+    H1
+    {
 
         font-size: 36px;
         margin-bottom: 30px;
@@ -54,7 +62,9 @@ h2 {
     }
 
 
-    h2 {
+    h2
+    {
         font-size: 24px;
+        margin-left: 60px;
     }
 }

@@ -1,0 +1,50 @@
+@font-face{
+src:url(./);
+
+}
+
+
+
+
+
+
+html
+{
+    margin: 0;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+
+*,
+*::before,
+*::after
+{
+    box-sizing: inherit;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+
+H1
+{
+    display: flex;
+    justify-content: center;
+    font-size: 72px;
+    margin-bottom: 250px;
+    
+}
+
+h2
+{
+    font-size: 42px;
+    color: red;
+}
+
+li
+{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 42px;
+    white-space: nowrap;
+    list-style-type: none;
+
+}
